@@ -1,0 +1,247 @@
+# Моб-арена. Хвилі, очки і виплата спільні для всіх залів.
+# Після змін потрібен перезапуск сервера.
+
+max_players = 15
+countdown_seconds = 20
+shop_seconds = 20
+max_alive = 24
+spawn_per_tick = 4
+spawn_budget = 12
+min_width = 8
+min_height = 4
+max_span = 96
+
+[payout]
+# Платиться НАГОРОДА, а не очки прокачки (з 16.11). Нагорода росте разом з очками: вбивства і бонус
+# хвилі додають однаково в обидва, а покупки в прокачці нагороду не зменшують. Невитрачені очки гравець
+# може обміняти на нагороду 1:1 кнопкою в прокачці; необміняні в кінці забігу згорають.
+# Скільки одиниць нагороди треба на 1 одиницю валюти. Кроки складаються.
+iron = 10
+gold = 50
+diamond = 150
+# Частка нагороди, якщо вийти або померти до кінця. Перемога платить 100.
+death_percent = 50
+
+[points]
+default = 2
+"minecraft:zombie" = 2
+"minecraft:husk" = 3
+"minecraft:skeleton" = 3
+"minecraft:stray" = 4
+"minecraft:spider" = 3
+"minecraft:creeper" = 5
+"minecraft:witch" = 6
+"minecraft:pillager" = 5
+"minecraft:vindicator" = 8
+"minecraft:phantom" = 4
+"minecraft:blaze" = 5
+"minecraft:ravager" = 40
+"minecraft:wolf" = 3
+
+# Прокачка діє до кінця забігу. Знімається при перемозі, поразці,
+# смерті або виході з арени (і при наступному вході, якщо гравець вийшов з гри).
+# levels = ціна кожного рівня по черзі: I, II, III... (максимум 5 рівнів).
+[[shop]]
+id = "heal"
+name = "Лікування"
+cost = 15
+kind = "heal"
+icon = "textures/items/apple"
+
+[[shop]]
+id = "restoration"
+name = "Відновлення"
+# Регенерація I до кінця забігу. Нескінченну регенерацію давати НЕ можна: у Bedrock вона лікує
+# кожен тік (перевірено 09.11: свиня з 2 до 10 HP за пів секунди) — звідси було безсмертя.
+# refresh = 40: ефект на 40 с, і кожні 20 с плагін знову ставить 40 с. Лікує як звичайна регенерація.
+kind = "effect"
+effect = "regeneration"
+levels = [50]
+refresh = 40
+icon = "textures/items/potion_bottle_regeneration"
+
+[[shop]]
+id = "regeneration"
+name = "Регенерація II"
+# Короткий ривок замість ефекту до кінця забігу (з ним гравці ставали безсмертними).
+# kind = "timed": кожна покупка додає seconds секунд до залишку, але разом не більше max_seconds;
+# кожна наступна покупка в забігу дорожча на cost_step.
+# cleanse = true: при покупці знімає отруєння, сповільнення, слабкість, голод, підпал та інші негативні ефекти.
+kind = "timed"
+effect = "regeneration"
+seconds = 20
+max_seconds = 40
+amplifier = 1
+cost = 30
+cost_step = 20
+cleanse = true
+icon = "textures/items/ghast_tear"
+
+[[shop]]
+id = "strength"
+name = "Сила"
+kind = "effect"
+effect = "strength"
+levels = [25, 50, 90]
+icon = "textures/items/blaze_powder"
+
+[[shop]]
+id = "speed"
+name = "Швидкість"
+kind = "effect"
+effect = "speed"
+levels = [20, 40]
+icon = "textures/items/sugar"
+
+[[shop]]
+id = "resistance"
+name = "Опір"
+kind = "effect"
+effect = "resistance"
+levels = [30, 60, 100]
+icon = "textures/items/iron_chestplate"
+
+[[shop]]
+id = "absorption"
+name = "Поглинання"
+kind = "effect"
+effect = "absorption"
+levels = [35, 70]
+icon = "textures/items/apple_golden"
+
+[[waves]]
+name = "Хвиля 1"
+bonus = 8
+mobs = [
+    { type = "minecraft:zombie", count = 6, health = 20 },
+]
+
+[[waves]]
+name = "Хвиля 2"
+bonus = 12
+mobs = [
+    { type = "minecraft:zombie", count = 8, health = 24 },
+    { type = "minecraft:skeleton", count = 3, health = 20 },
+]
+
+[[waves]]
+name = "Хвиля 3"
+bonus = 16
+mobs = [
+    { type = "minecraft:skeleton", count = 6, health = 24 },
+    { type = "minecraft:spider", count = 4, health = 20 },
+]
+
+[[waves]]
+name = "Хвиля 4"
+bonus = 20
+mobs = [
+    { type = "minecraft:husk", count = 8, health = 28 },
+    { type = "minecraft:stray", count = 4, health = 24 },
+]
+
+[[waves]]
+name = "Хвиля 5"
+bonus = 24
+mobs = [
+    { type = "minecraft:spider", count = 6, health = 24 },
+    { type = "minecraft:witch", count = 3, health = 30 },
+]
+
+[[waves]]
+name = "Хвиля 6"
+bonus = 30
+mobs = [
+    { type = "minecraft:pillager", count = 8, health = 30 },
+    { type = "minecraft:witch", count = 4, health = 32 },
+]
+
+[[waves]]
+name = "Хвиля 7"
+bonus = 40
+mobs = [
+    { type = "minecraft:vindicator", count = 6, health = 36 },
+    { type = "minecraft:creeper", count = 4, health = 20 },
+    { type = "minecraft:witch", count = 2, health = 36 },
+]
+
+[[waves]]
+name = "Хвиля 8"
+bonus = 50
+mobs = [
+    { type = "minecraft:zombie", count = 10, health = 36 },
+    { type = "minecraft:skeleton", count = 6, health = 30 },
+    { type = "minecraft:creeper", count = 3, health = 24 },
+]
+
+[[waves]]
+name = "Хвиля 9"
+bonus = 60
+mobs = [
+    { type = "minecraft:spider", count = 8, health = 32 },
+    { type = "minecraft:stray", count = 6, health = 32 },
+    { type = "minecraft:witch", count = 3, health = 40 },
+]
+
+[[waves]]
+name = "Хвиля 10"
+bonus = 70
+mobs = [
+    { type = "minecraft:husk", count = 10, health = 40 },
+    { type = "minecraft:pillager", count = 6, health = 36 },
+    { type = "minecraft:vindicator", count = 3, health = 44 },
+]
+
+[[waves]]
+name = "Хвиля 11"
+bonus = 90
+mobs = [
+    { type = "minecraft:vindicator", count = 8, health = 48 },
+    { type = "minecraft:skeleton", count = 8, health = 36 },
+    { type = "minecraft:creeper", count = 4, health = 28 },
+]
+
+[[waves]]
+name = "Хвиля 12 — бос"
+bonus = 150
+mobs = [
+    { type = "minecraft:ravager", count = 1, health = 200 },
+    { type = "minecraft:vindicator", count = 6, health = 48 },
+    { type = "minecraft:witch", count = 3, health = 44 },
+]
+
+# Тема залу: share — частка мобів кожної хвилі, яку займає моб теми (0.6 = 60%).
+# health_scale — множник здоров'я моба теми від здоров'я хвилі; max_health — стеля (0 = без стелі);
+# max_alive — скільки мобів теми може бути живими одночасно (0 = без ліміту), решта хвилі тим часом іде.
+# 16.11 ослаблено: іфрити 30% -> 20%, здоров'я до 24, не більше 4 одночасно; інші теми 60% -> 45%, здоров'я -20%.
+# Ключ — точна назва арени. Зал без теми бере хвилі як є.
+# Колись тут були фантоми, але вони кружляють на 20-40 блоків над гравцем і в низькому залі
+# лише впиралися в стелю. Іфрити літають невисоко і стріляють вогняними кулями.
+[themes."Логово_іфритів"]
+mob = "minecraft:blaze"
+share = 0.2
+health_scale = 1.0
+max_health = 24
+max_alive = 4
+
+[themes."поворот_скелета"]
+mob = "minecraft:skeleton"
+share = 0.45
+health_scale = 0.8
+
+[themes."череп_зомбі"]
+mob = "minecraft:zombie"
+share = 0.45
+health_scale = 0.8
+
+[themes."піщана_буря"]
+mob = "minecraft:husk"
+share = 0.45
+health_scale = 0.8
+
+[themes."лисине_логово"]
+mob = "minecraft:wolf"
+share = 0.45
+health_scale = 0.8
+# Вовки нейтральні: provoke = true злить кожного вовка при появі і далі кожні 20 с.
+provoke = true
