@@ -51,4 +51,17 @@ python -m build --wheel   # wheel з’явиться в dist/
 ```
 
 ---
-Приватний репозиторій Timoxa Craft Studio (TCS). Частина набору плагінів Elyzium Network.
+
+## 💬 Спільнота
+
+Бета-збірки, баг-репорти та голосування за нові функції:
+
+[![Discord](https://discord.com/api/guilds/1461404933600444530/widget.png?style=banner2)](https://discord.gg/xTBa3JYG8n) [![Telegram](https://timoxacraft.com/live/telegram.png)](https://t.me/addonsmaxim)
+
+[![YouTube](https://timoxacraft.com/live/youtube.png)](https://www.youtube.com/@TimoxaCraftStudio) [![TikTok](https://timoxacraft.com/live/tiktok.png)](https://www.tiktok.com/@timoxacraftstudio)
+
+[![Website](https://timoxacraft.com/live/site.png)](https://timoxacraft.com)
+
+Знайшли баг або маєте ідею? Напишіть нам — оновлення виходять завдяки вашим відгукам.
+
+Створено **Timoxa Craft Studio (TCS)** · частина набору плагінів Elyzium Network.
