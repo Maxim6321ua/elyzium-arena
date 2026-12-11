@@ -39,16 +39,21 @@
 Стандартний конфіг — `src/endstone_arena/config.toml`; під час першого запуску він копіюється в `plugins/arena/config.toml` у папці сервера (правити там, потім перезапуск). Розділи/опції верхнього рівня: `max_players`, `countdown_seconds`, `shop_seconds`, `max_alive`, `spawn_per_tick`, `spawn_budget`, `min_width`, `min_height`, `max_span`, `payout`, `points`, `shop`, `waves`, `themes`.
 
 ## Мови
-Усі тексти — ключі `ely.*`: гравець з українською мовою гри бачить українську, решта — англійську. Серверні тексти беруться з `lang.json`, вшитого у wheel. Форми й перекладні повідомлення чату перекладає клієнт, тож встановіть пак ресурсів **Elyzium Texts** з [elyzium-i18n](https://github.com/Maxim6321ua/elyzium-i18n) (без нього гравці бачитимуть сирі ключі на кшталт `ely.arena.title`).
+Усі тексти — ключі `ely.*`: гравець з українською мовою гри бачить українську, решта — англійську. Серверні тексти беруться з `lang.json`, вшитого у wheel. Форми й перекладні повідомлення чату перекладає клієнт, тож встановіть пак ресурсів **Elyzium Texts** — файл **`elyzium-texts.mcpack`** додано до кожного релізу цього плагіна (розпакуйте в `resource_packs/`, додайте у `world_resource_packs.json` і поставте `texturepack-required=true`; без нього гравці бачитимуть сирі ключі на кшталт `ely.arena.title`).
 
 ## Примітки
-Кастомним босам потрібен **elyzium-leaderboards-pack** (там сутності босів). Нагороди — через elyzium-economy.
+Кастомним босам потрібен **elyzium-leaderboards-pack** (`elyzium-leaderboards-pack.mcaddon` додано до релізу цього плагіна; там сутності босів). Нагороди — через elyzium-economy.
 
 ## Збірка з вихідників
 ```bash
 pip install build
 python -m build --wheel   # wheel з’явиться в dist/
 ```
+
+## Автор і ліцензія
+Автор — **[Maxim6321ua](https://github.com/Maxim6321ua)**, **[Timoxa Craft Studio (TCS)](https://timoxacraft.com)**.
+
+Ліцензія [MIT](LICENSE): плагін можна використовувати, змінювати й поширювати, зокрема на серверах з донатом, якщо зберігати повідомлення про авторські права з іменем автора. Якщо робите форк чи свій плагін на основі цього — вкажіть Timoxa Craft Studio і дайте посилання на цей репозиторій.
 
 ---
 
